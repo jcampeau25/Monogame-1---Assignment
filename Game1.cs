@@ -11,8 +11,8 @@ namespace Monogame_1___Assignment
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
 
-        Rectangle window;
-        Texture2D backgroundTexture, kanyeTexture, eminemTexture, jayzTexture, snoopTexture, pleasantTexture, tiltedTexture, durrTexture;
+        Rectangle window, planeRect;
+        Texture2D backgroundTexture, kanyeTexture, eminemTexture, jayzTexture, snoopTexture, pleasantTexture, tiltedTexture, durrTexture, planeTexture;
         Random generator = new Random();
         int background;
 
@@ -41,6 +41,7 @@ namespace Monogame_1___Assignment
 
             background = generator.Next(0, 3);
 
+
             window = new Rectangle(0, 0, 1000, 500);
 
             kanyeRects.Add(new Rectangle(640, 200, 50, 80));
@@ -48,6 +49,19 @@ namespace Monogame_1___Assignment
             kanyeRects.Add(new Rectangle(490, 80, 25, 40));
 
 
+            eminemRects.Add(new Rectangle(160, 230, 160, 320));
+            eminemRects.Add(new Rectangle(600, 240, 100, 200));
+            eminemRects.Add(new Rectangle(150, 280, 100, 200));
+
+            jayzRects.Add(new Rectangle(340, 200, 60, 100));
+            jayzRects.Add(new Rectangle(275, 250, 90, 160));
+            jayzRects.Add(new Rectangle(370, 240, 40, 60));
+
+            snoopRects.Add(new Rectangle(500, 190, 75, 150));
+            snoopRects.Add(new Rectangle(430, 240, 75, 150));
+            snoopRects.Add(new Rectangle(570, 270, 80, 160));
+
+            planeRect = new Rectangle(620, 30, 100, 60);
 
             base.Initialize();
 
@@ -63,6 +77,7 @@ namespace Monogame_1___Assignment
             eminemTexture = Content.Load<Texture2D>("Images/eminem");
             jayzTexture = Content.Load<Texture2D>("Images/jayz");
             snoopTexture = Content.Load<Texture2D>("Images/snoop");
+            planeTexture = Content.Load<Texture2D>("Images/fort_plane");
             backgroundTextures.Add(Content.Load<Texture2D>("Images/pleasant"));
             backgroundTextures.Add(Content.Load<Texture2D>("Images/tilted"));
             backgroundTextures.Add(Content.Load<Texture2D>("Images/durrburger"));
@@ -93,8 +108,15 @@ namespace Monogame_1___Assignment
 
             _spriteBatch.Begin();
 
-            _spriteBatch.Draw(backgroundTextures[2], window, Color.White);
-            _spriteBatch.Draw(kanyeTexture, kanyeRects[2], Color.White);
+            _spriteBatch.Draw(backgroundTextures[background], window, Color.White);
+
+            _spriteBatch.Draw(planeTexture, planeRect, null, Color.White, MathHelper.Pi, Vector2.Zero, SpriteEffects.None, 1f);
+
+            _spriteBatch.Draw(kanyeTexture, kanyeRects[background], Color.White);
+            _spriteBatch.Draw(eminemTexture, eminemRects[background], Color.White);
+            _spriteBatch.Draw(jayzTexture, jayzRects[background], Color.White * 0.5f);
+            _spriteBatch.Draw(snoopTexture, snoopRects[background], Color.White);
+
 
             _spriteBatch.End();
 
