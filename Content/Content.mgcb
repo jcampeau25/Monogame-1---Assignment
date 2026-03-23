@@ -13,6 +13,16 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin badaboomFont.TTF
+/copy:badaboomFont.TTF
+
+#begin File.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:File.spritefont;badaboomFont
+
 #begin Images/durrburger.jpg
 /importer:TextureImporter
 /processor:TextureProcessor

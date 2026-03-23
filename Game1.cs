@@ -15,6 +15,7 @@ namespace Monogame_1___Assignment
         Texture2D backgroundTexture, kanyeTexture, eminemTexture, jayzTexture, snoopTexture, pleasantTexture, tiltedTexture, durrTexture, planeTexture;
         Random generator = new Random();
         int background;
+        SpriteFont badaboomFont;
 
         List<Texture2D> backgroundTextures = new List<Texture2D>();
         List<Rectangle> kanyeRects = new List<Rectangle>();
@@ -61,7 +62,7 @@ namespace Monogame_1___Assignment
             snoopRects.Add(new Rectangle(430, 240, 75, 150));
             snoopRects.Add(new Rectangle(570, 270, 80, 160));
 
-            planeRect = new Rectangle(620, 30, 100, 60);
+            planeRect = new Rectangle(620, 100, 100, 60);
 
             base.Initialize();
 
@@ -81,7 +82,7 @@ namespace Monogame_1___Assignment
             backgroundTextures.Add(Content.Load<Texture2D>("Images/pleasant"));
             backgroundTextures.Add(Content.Load<Texture2D>("Images/tilted"));
             backgroundTextures.Add(Content.Load<Texture2D>("Images/durrburger"));
-
+            badaboomFont = Content.Load<SpriteFont>("badaboomFont");
 
 
         }
@@ -115,8 +116,26 @@ namespace Monogame_1___Assignment
             _spriteBatch.Draw(kanyeTexture, kanyeRects[background], Color.White);
             _spriteBatch.Draw(eminemTexture, eminemRects[background], Color.White);
             _spriteBatch.Draw(jayzTexture, jayzRects[background], Color.White * 0.5f);
-            _spriteBatch.Draw(snoopTexture, snoopRects[background], Color.White);
+            _spriteBatch.Draw(snoopTexture, snoopRects[background], null, Color.White, 0f, Vector2.Zero, SpriteEffects.FlipHorizontally, 1f);
 
+
+            if (background == 0)
+            {
+                _spriteBatch.DrawString(badaboomFont, "Pleasant Park", new Vector2(10, 10), Color.White);
+
+            }
+
+            else if (background == 1)
+            {
+                _spriteBatch.DrawString(badaboomFont, "Tilted Towers", new Vector2(10, 10), Color.White);
+
+            }
+
+            else if (background == 2)
+            {
+                _spriteBatch.DrawString(badaboomFont, "Greasy Grove", new Vector2(10, 10), Color.White);
+
+            }
 
             _spriteBatch.End();
 
